@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="hero">
+    <text class="title">宠粮参考</text>
+    <text class="subtitle">微信云开发环境自检</text>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="label">云环境 ID</text>
+      <text class="value {{envConfigured ? 'ok' : 'warn'}}">
+        {{envConfigured ? '已在 env.js 中配置' : '未配置，使用默认环境'}}
+      </text>
+    </view>
+    <view class="row">
+      <text class="label">配置版本</text>
+      <text class="value">{{meta.dataVersion || '尚未读取'}}</text>
+    </view>
+    <button class="btn" bindtap="checkCloud" loading="{{loading}}" disabled="{{loading}}">
+      检查云环境与数据库
+    </button>
+    <text wx:if="{{error}}" class="error">{{error}}</text>
+  </view>
+
+  <view wx:if="{{meta}}" class="card">
+    <view class="section-title">内容分类</view>
+    <view class="grid">
+      <view wx:for="{{meta.categories}}" wx:key="key" class="cat">
+        <text class="cat-label">{{item.label}}</text>
+        <text class="cat-key">{{item.key}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{meta}}" class="card">
+    <view class="section-title">免责声明</view>
+    <text class="note">{{meta.disclaimers.general}}</text>
+  </view>
+
+  <view class="foot">当前为环境自检页，业务页面将在后续步骤接入。</view>
+</view>

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "宠粮参考",
+    "navigationBarBackgroundColor": "#1F4E5F",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6F9F9",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

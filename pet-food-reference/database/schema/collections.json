@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "collections": [
+    {
+      "name": "config",
+      "description": "全局配置、类目枚举、免责声明、dataVersion",
+      "rule": "public-read",
+      "indexes": []
+    },
+    {
+      "name": "brands",
+      "description": "品牌字典（仅文字信息，不放 logo）",
+      "rule": "public-read",
+      "indexes": [
+        {
+          "name": "idx_status",
+          "unique": false,
+          "keys": [
+            { "field": "status", "direction": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "description": "产品主表：四类内容公共字段、分类字段、配料与保证值、价格摘要、召回摘要",
+      "rule": "public-read",
+      "indexes": [
+        {
+          "name": "idx_category_status_updated",
+          "unique": false,
+          "keys": [
+            { "field": "category", "direction": 1 },
+            { "field": "status", "direction": 1 },
+            { "field": "updatedAt", "direction": -1 }
+          ]
+        },
+        {
+          "name": "idx_brandName",
+          "unique": false,
+          "keys": [
+            { "field": "brandName", "direction": 1 }
+          ]
+        },
+        {
+          "name": "idx_standardCodes",
+          "unique": false,
+          "keys": [
+            { "field": "standardCodes", "direction": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "price_stats",
+      "description": "按产品、周期保存的价格统计快照",
+      "rule": "public-read",
+      "indexes": [
+        {
+          "name": "idx_product_period",
+          "unique": false,
+          "keys": [
+            { "field": "productId", "direction": 1 },
+            { "field": "period", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recall_records",
+      "description": "市场监管、农业农村、海关等部门公开的召回、抽检不合格、行政处罚、进口不合格公告",
+      "rule": "public-read",
+      "indexes": [
+        {
+          "name": "idx_publishDate",
+          "unique": false,
+          "keys": [
+            { "field": "publishDate", "direction": -1 }
+          ]
+        },
+        {
+          "name": "idx_type_publishDate",
+          "unique": false,
+          "keys": [
+            { "field": "type", "direction": 1 },
+            { "field": "publishDate", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "product_recalls",
+      "description": "产品与公告的人工关联关系",
+      "rule": "public-read",
+      "indexes": [
+        {
+          "name": "idx_productId",
+          "unique": false,
+          "keys": [
+            { "field": "productId", "direction": 1 }
+          ]
+        },
+        {
+          "name": "idx_recallId",
+          "unique": false,
+          "keys": [
+            { "field": "recallId", "direction": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "price_samples",
+      "description": "价格原始样本（内部留证，不对客户端开放）",
+      "rule": "admin-only",
+      "indexes": [
+        {
+          "name": "idx_product_date",
+          "unique": false,
+          "keys": [
+            { "field": "productId", "direction": 1 },
+            { "field": "sampleDate", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "description": "纠错与价格投稿（内部工单，仅云函数写入）",
+      "rule": "admin-only",
+      "indexes": [
+        {
+          "name": "idx_status_created",
+          "unique": false,
+          "keys": [
+            { "field": "status", "direction": 1 },
+            { "field": "createdAt", "direction": -1 }
+          ]
+        },
+        {
+          "name": "idx_submitter_created",
+          "unique": false,
+          "keys": [
+            { "field": "submitterHash", "direction": 1 },
+            { "field": "createdAt", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "change_logs",
+      "description": "数据变更日志（内部审计）",
+      "rule": "admin-only",
+      "indexes": [
+        {
+          "name": "idx_object_created",
+          "unique": false,
+          "keys": [
+            { "field": "objectType", "direction": 1 },
+            { "field": "objectId", "direction": 1 },
+            { "field": "createdAt", "direction": -1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

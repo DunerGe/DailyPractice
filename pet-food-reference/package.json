@@ -1,0 +1,14 @@
+{
+  "name": "pet-food-reference",
+  "version": "0.1.0",
+  "private": true,
+  "description": "宠粮参考 - 宠物食品公开信息查询与对比小程序（微信云开发）",
+  "scripts": {
+    "validate": "node scripts/validate-data.js",
+    "db:dry-run": "node scripts/init-db.js --dry-run",
+    "db:init": "node scripts/init-db.js"
+  },
+  "dependencies": {
+    "@cloudbase/manager-node": "^5.10.9"
+  }
+}
