@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华为可信认证科目一（工作级）题库索引</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1f2937; --muted: #6b7280;
+    --line: #e5e7eb; --brand: #c8102e; --brand-soft: #fff1f2; --blue: #1d4ed8;
+    --green: #047857; --green-soft: #ecfdf5; --amber: #b45309; --amber-soft: #fffbeb;
+    --red: #b91c1c; --red-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { background: linear-gradient(135deg, #0f766e, #0d9488 55%, #14b8a6); color: #fff;
+    border-radius: 18px; padding: 26px 28px; box-shadow: 0 10px 30px rgba(13,148,136,.18); }
+  header h1 { margin: 0 0 8px; font-size: 26px; }
+  header p { margin: 6px 0; opacity: .95; font-size: 14px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pill { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
+    padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+  .notice { background: #fffbeb; border: 1px solid #fde68a; color: #78350f;
+    border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-size: 13.5px; }
+  .notice b { color: #92400e; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; margin-top: 18px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+  .panel h2 { margin: 0 0 12px; font-size: 18px; }
+  .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .source-card { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; background: #fafafa; transition: .15s; }
+  .source-card:hover { border-color: #0d9488; background: #f0fdfa; transform: translateY(-1px); }
+  .source-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+  .source-card span { color: var(--muted); font-size: 12.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, select { height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px;
+    font-size: 14px; background: #fff; color: var(--ink); outline: none; }
+  input:focus, select:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,.12); }
+  #q { flex: 1; min-width: 240px; }
+  .count { color: var(--muted); font-size: 13px; margin-left: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: #fff; color: var(--muted); font-weight: 600; z-index: 2; }
+  tr:hover td { background: #fafafa; }
+  .title { font-weight: 600; color: #111827; }
+  .id { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eff6ff;
+    color: var(--blue); font-size: 12px; white-space: nowrap; margin: 2px 2px 0 0; }
+  .diff { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; font-weight: 600; }
+  .diff.easy { background: var(--green-soft); color: var(--green); }
+  .diff.medium { background: var(--amber-soft); color: var(--amber); }
+  .diff.hard { background: var(--red-soft); color: var(--red); }
+  a.free { color: #0f766e; text-decoration: none; white-space: nowrap; font-weight: 600; }
+  a.free:hover { text-decoration: underline; }
+  a.lnk { color: var(--brand); text-decoration: none; white-space: nowrap; }
+  a.lnk:hover { text-decoration: underline; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .nav-link { display: inline-block; margin-top: 10px; color: #fff; background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.4); padding: 6px 12px; border-radius: 999px; text-decoration: none; font-size: 13px; }
+  .nav-link:hover { background: rgba(255,255,255,.28); }
+  .empty { text-align: center; color: var(--muted); padding: 30px; }
+  @media (max-width: 720px) { table { display: block; overflow-x: auto; white-space: nowrap; } }
+  td.recall-desc { white-space: normal; min-width: 280px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>华为可信认证 · 科目一（工作级）题库索引</h1>
+    <p>工作级机考通常为 <b>2 道简单 + 1 道中等</b>，难度对标 LeetCode Easy/Medium，重点考察模拟、字符串、数组、排序、哈希、双指针等基础能力。</p>
+    <p>本页收录公开的华为可信认证科目一方向真题改编题，按难度和考点筛选，默认展示工作级重点范围（简单 + 中等）；另在页首单独记录考生回忆的科目一真题。</p>
+    <div class="stats">
+      <span class="pill">共 104 道可信科目一题目</span>
+      <span class="pill">简单 37 道</span>
+      <span class="pill">中等 55 道</span>
+      <span class="pill">困难 12 道</span>
+      <span class="pill">工作级重点：简单 + 中等</span>
+      <span class="pill">考生回忆真题 3 道</span>
+    </div>
+    <a class="nav-link" href="https://37rfb3i50okji67hba9.traesite.cn/" target="_blank" rel="noopener">查看华为OD机试题库（参考） →</a>
+  </header>
+
+  <div class="notice">
+    <b>说明：</b>华为可信认证的真实考试题属于内部题库，不公开原题；这里整理的是“可信认证科目一方向”的真题改编题，考点和题型与工作级考试一致；页首另有考生回忆的真题，内容可能与原题有出入。工作级备考建议优先刷<b>简单 + 中等</b>，困难题仅作拓展。题目链接可查看完整题面与在线提交。
+  </div>
+
+  <section class="panel">
+    <h2>一、考生回忆真题（科目一）</h2>
+    <p class="muted" style="margin:0 0 10px;">以下 3 道题为考生回忆的华为可信认证科目一考试题，记录于 2026-12-23。题目名称为便于检索所起；回忆内容可能不完整，“待确认的细节”需对照原题补充。</p>
+    <table class="recall">
+      <thead>
+        <tr><th>编号</th><th>题目</th><th>题目描述（回忆版）</th><th>匹配情况 / 待确认的细节</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="id">回忆-01</td>
+          <td class="title">ASCII 排序与字母平方映射</td>
+          <td class="recall-desc">输入一个字符串。① 按 ASCII 码值把字符串排序；② 根据排序后的字母在字母表中的顺序（序号），算出它的平方所对应的字符；③ 输出替换后的字符串。</td>
+          <td class="recall-desc"><b>已匹配题库 K0044《字母转换与排序魔法》</b>（简单）：公式为 <code>new_pos = (pos * pos % 26) + 1</code>，大小写保持不变。题面：<a class="free" href="https://www.algomooc.com/problems/K0044" target="_blank" rel="noopener">K0044</a> · <a class="free" href="https://www.algomooc.com/problems/K0044?tab=solution" target="_blank" rel="noopener">题解</a></td>
+        </tr>
+        <tr>
+          <td class="id">回忆-02</td>
+          <td class="title">餐厅点餐系统</td>
+          <td class="recall-desc">餐厅点餐系统：根据输入的餐厅 ID、早/中/晚餐和营业额，输出营业额。</td>
+          <td class="recall-desc muted">输入包含几条记录、每条记录的格式；输出的是哪家餐厅、哪一餐的营业额（汇总 / 最值 / 排序）；是否需要设计类。</td>
+        </tr>
+        <tr>
+          <td class="id">回忆-03</td>
+          <td class="title">9 位字符串处理</td>
+          <td class="recall-desc">输入一个 9 位的字符串：第 1 位为字母，后续为数字，数字的前方和后方有 N 个零。去除第 1 位的字母，将其颠倒，对中间的数字排序，最后输出去除第 1 位字母后的换算字符串。</td>
+          <td class="recall-desc muted">“颠倒”和“排序”的先后与含义；中间数字按升序还是降序排；前后的零是否保留、放在哪里；第 1 位的字母是否参与规则（如决定排序方向）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>二、可信认证题库来源</h2>
+    <div class="sources">
+      <a class="source-card" href="https://www.algomooc.com/problems" target="_blank" rel="noopener">
+        <b>AlgoMooc 可信认证科目一题库</b>
+        <span>收录 K 系列可信认证真题改编题，可查看完整题面并在线提交判题</span>
+      </a>
+      <a class="source-card" href="https://www.zwmst.com/problems/" target="_blank" rel="noopener">
+        <b>zwmst 可信科目一真题改编题库</b>
+        <span>按入门级/工作级/专业级分类，含动画讲解与多语言题解</span>
+      </a>
+      <a class="source-card" href="https://www.algomooc.com/learn/od/questions" target="_blank" rel="noopener">
+        <b>AlgoMooc 华为OD机考题库（参考）</b>
+        <span>OD 题整体难度偏高，适合作为进阶练习，不等同于可信工作级</span>
+      </a>
+      <a class="source-card" href="https://37rfb3i50okji67hba9.traesite.cn/" target="_blank" rel="noopener">
+        <b>华为OD机试题库索引（参考）</b>
+        <span>保留此前整理的 OD 题库目录，按需参考</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>三、工作级题目检索</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="输入题目关键词，如：字符串 / 模拟 / 排序 / 双指针 / 棋盘">
+      <select id="diffSel">
+        <option value="work">工作级重点（简单 + 中等）</option>
+        <option value="">全部难度（含困难）</option>
+        <option value="简单">仅简单</option>
+        <option value="中等">仅中等</option>
+        <option value="困难">仅困难（拓展）</option>
+      </select>
+      <select id="tagSel"><option value="">全部考点</option></select>
+      <span class="count" id="count"></span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th><th>题目</th><th>难度</th><th>考点</th><th>通过率</th><th>免费题面 / 题解</th><th>其他</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div id="empty" class="empty" style="display:none">没有匹配的题目，换个关键词试试。</div>
+  </section>
+
+  <section class="panel">
+    <h2>四、工作级备考建议</h2>
+    <p style="color: var(--muted); font-size: 13.5px; margin: 0;">
+      工作级科目一为 2 道简单 + 1 道中等，建议先刷完本页「简单」题保证基础分，再重点练「中等」题。
+      高频考点：字符串模拟、数组/排序、哈希计数、双指针/滑动窗口、简单贪心、栈/队列、基础递归。
+      遇到不会的题，直接把题号或题名发给我，我可以给出完整思路和 Java 解法。
+    </p>
+  </section>
+</div>
+
+<script>
+const ITEMS = [{"id": "K0001", "title": "IP报文头解析问题", "diff": "中等", "tags": "可信 / 字符串", "rate": "64", "url": "https://www.algomooc.com/problems/K0001", "search_url": "https://www.bing.com/search?q=IP%E6%8A%A5%E6%96%87%E5%A4%B4%E8%A7%A3%E6%9E%90%E9%97%AE%E9%A2%98%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0002", "title": "魔法流量水晶的超载警报", "diff": "中等", "tags": "数组 / 双指针", "rate": "45", "url": "https://www.algomooc.com/problems/K0002", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%B5%81%E9%87%8F%E6%B0%B4%E6%99%B6%E7%9A%84%E8%B6%85%E8%BD%BD%E8%AD%A6%E6%8A%A5%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0003", "title": "升级法术包", "diff": "中等", "tags": "可信 / 字符串", "rate": "65", "url": "https://www.algomooc.com/problems/K0003", "search_url": "https://www.bing.com/search?q=%E5%8D%87%E7%BA%A7%E6%B3%95%E6%9C%AF%E5%8C%85%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0004", "title": "魔法世界的棋盘", "diff": "简单", "tags": "排序 / 可信", "rate": "76", "url": "https://www.algomooc.com/problems/K0004", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E7%9A%84%E6%A3%8B%E7%9B%98%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0005", "title": "魔法阵数字的奇偶排序法则", "diff": "简单", "tags": "数组 / 排序", "rate": "65", "url": "https://www.algomooc.com/problems/K0005", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%98%B5%E6%95%B0%E5%AD%97%E7%9A%84%E5%A5%87%E5%81%B6%E6%8E%92%E5%BA%8F%E6%B3%95%E5%88%99%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0006", "title": "魔法塔的全视之眼", "diff": "中等", "tags": "双指针 / 可信", "rate": "59", "url": "https://www.algomooc.com/problems/K0006", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%A1%94%E7%9A%84%E5%85%A8%E8%A7%86%E4%B9%8B%E7%9C%BC%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0007", "title": "魔法古卷中的三字符咒语统计", "diff": "简单", "tags": "可信 / 字符串", "rate": "69", "url": "https://www.algomooc.com/problems/K0007", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8F%A4%E5%8D%B7%E4%B8%AD%E7%9A%84%E4%B8%89%E5%AD%97%E7%AC%A6%E5%92%92%E8%AF%AD%E7%BB%9F%E8%AE%A1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0008", "title": "魔法版本的能量提升计算", "diff": "简单", "tags": "可信 / 字符串", "rate": "51", "url": "https://www.algomooc.com/problems/K0008", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%89%88%E6%9C%AC%E7%9A%84%E8%83%BD%E9%87%8F%E6%8F%90%E5%8D%87%E8%AE%A1%E7%AE%97%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0009", "title": "魔法二进制流的目标锁定", "diff": "中等", "tags": "双指针 / 可信", "rate": "62", "url": "https://www.algomooc.com/problems/K0009", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B5%81%E7%9A%84%E7%9B%AE%E6%A0%87%E9%94%81%E5%AE%9A%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0010", "title": "魔法符文中的最大三数提取", "diff": "简单", "tags": "双指针 / 可信", "rate": "42", "url": "https://www.algomooc.com/problems/K0010", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%AC%A6%E6%96%87%E4%B8%AD%E7%9A%84%E6%9C%80%E5%A4%A7%E4%B8%89%E6%95%B0%E6%8F%90%E5%8F%96%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0011", "title": "魔法代码量统计系统", "diff": "中等", "tags": "可信 / 系统设计", "rate": "62", "url": "https://www.algomooc.com/problems/K0011", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%BB%A3%E7%A0%81%E9%87%8F%E7%BB%9F%E8%AE%A1%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0012", "title": "水晶契约与发货仪式", "diff": "中等", "tags": "可信 / 系统设计", "rate": "59", "url": "https://www.algomooc.com/problems/K0012", "search_url": "https://www.bing.com/search?q=%E6%B0%B4%E6%99%B6%E5%A5%91%E7%BA%A6%E4%B8%8E%E5%8F%91%E8%B4%A7%E4%BB%AA%E5%BC%8F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0013", "title": "魔法装备管理系统", "diff": "中等", "tags": "可信 / 贪心", "rate": "46", "url": "https://www.algomooc.com/problems/K0013", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E8%A3%85%E5%A4%87%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0014", "title": "魔法世界中的机器调配", "diff": "困难", "tags": "可信 / 贪心", "rate": "54", "url": "https://www.algomooc.com/problems/K0014", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E8%B0%83%E9%85%8D%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0015", "title": "魔法数字格式化", "diff": "中等", "tags": "可信 / 模拟", "rate": "43", "url": "https://www.algomooc.com/problems/K0015", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%95%B0%E5%AD%97%E6%A0%BC%E5%BC%8F%E5%8C%96%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0016", "title": "魔法索引差距", "diff": "简单", "tags": "可信 / 模拟", "rate": "66", "url": "https://www.algomooc.com/problems/K0016", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%B4%A2%E5%BC%95%E5%B7%AE%E8%B7%9D%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0017", "title": "魔法商城的免单争夺战", "diff": "简单", "tags": "可信 / 哈希表", "rate": "55", "url": "https://www.algomooc.com/problems/K0017", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%95%86%E5%9F%8E%E7%9A%84%E5%85%8D%E5%8D%95%E4%BA%89%E5%A4%BA%E6%88%98%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0018", "title": "魔法世界的数字咒语转换", "diff": "简单", "tags": "可信 / 字符串", "rate": "34", "url": "https://www.algomooc.com/problems/K0018", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E7%9A%84%E6%95%B0%E5%AD%97%E5%92%92%E8%AF%AD%E8%BD%AC%E6%8D%A2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0019", "title": "魔法单板的告警融合术", "diff": "中等", "tags": "可信 / 字符串", "rate": "52", "url": "https://www.algomooc.com/problems/K0019", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%95%E6%9D%BF%E7%9A%84%E5%91%8A%E8%AD%A6%E8%9E%8D%E5%90%88%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0020", "title": "神秘的语言转换", "diff": "中等", "tags": "可信 / 字符串", "rate": "47", "url": "https://www.algomooc.com/problems/K0020", "search_url": "https://www.bing.com/search?q=%E7%A5%9E%E7%A7%98%E7%9A%84%E8%AF%AD%E8%A8%80%E8%BD%AC%E6%8D%A2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0021", "title": "补码二进制转十进制", "diff": "中等", "tags": "可信 / 模拟", "rate": "55", "url": "https://www.algomooc.com/problems/K0021", "search_url": "https://www.bing.com/search?q=%E8%A1%A5%E7%A0%81%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BD%AC%E5%8D%81%E8%BF%9B%E5%88%B6%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0022", "title": "最长连续相同比特", "diff": "简单", "tags": "可信 / 位运算", "rate": "44", "url": "https://www.algomooc.com/problems/K0022", "search_url": "https://www.bing.com/search?q=%E6%9C%80%E9%95%BF%E8%BF%9E%E7%BB%AD%E7%9B%B8%E5%90%8C%E6%AF%94%E7%89%B9%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0023", "title": "魔导服务器", "diff": "简单", "tags": "排序 / 可信", "rate": "73", "url": "https://www.algomooc.com/problems/K0023", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%AF%BC%E6%9C%8D%E5%8A%A1%E5%99%A8%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0024", "title": "幻影通讯", "diff": "中等", "tags": "可信 / 系统设计", "rate": "40", "url": "https://www.algomooc.com/problems/K0024", "search_url": "https://www.bing.com/search?q=%E5%B9%BB%E5%BD%B1%E9%80%9A%E8%AE%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0025", "title": "魔力的数字", "diff": "简单", "tags": "可信 / 哈希集合", "rate": "35", "url": "https://www.algomooc.com/problems/K0025", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%8A%9B%E7%9A%84%E6%95%B0%E5%AD%97%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0026", "title": "神秘符文的拼接", "diff": "中等", "tags": "可信 / 模拟", "rate": "29", "url": "https://www.algomooc.com/problems/K0026", "search_url": "https://www.bing.com/search?q=%E7%A5%9E%E7%A7%98%E7%AC%A6%E6%96%87%E7%9A%84%E6%8B%BC%E6%8E%A5%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0027", "title": "魔法卷轴封印系统", "diff": "中等", "tags": "可信 / 系统设计", "rate": "60", "url": "https://www.algomooc.com/problems/K0027", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E5%B0%81%E5%8D%B0%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0028", "title": "魔法水晶的波动幅度", "diff": "简单", "tags": "可信 / 单调队列", "rate": "72", "url": "https://www.algomooc.com/problems/K0028", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%B0%B4%E6%99%B6%E7%9A%84%E6%B3%A2%E5%8A%A8%E5%B9%85%E5%BA%A6%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0029", "title": "神秘的符文大陆", "diff": "简单", "tags": "可信 / 哈希集合", "rate": "43", "url": "https://www.algomooc.com/problems/K0029", "search_url": "https://www.bing.com/search?q=%E7%A5%9E%E7%A7%98%E7%9A%84%E7%AC%A6%E6%96%87%E5%A4%A7%E9%99%86%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0030", "title": "任务转移系统", "diff": "中等", "tags": "可信 / 哈希表", "rate": "39", "url": "https://www.algomooc.com/problems/K0030", "search_url": "https://www.bing.com/search?q=%E4%BB%BB%E5%8A%A1%E8%BD%AC%E7%A7%BB%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0031", "title": "矩阵行列转换", "diff": "简单", "tags": "可信 / 字符串", "rate": "46", "url": "https://www.algomooc.com/problems/K0031", "search_url": "https://www.bing.com/search?q=%E7%9F%A9%E9%98%B5%E8%A1%8C%E5%88%97%E8%BD%AC%E6%8D%A2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0032", "title": "魔法校验和", "diff": "简单", "tags": "可信 / 位运算", "rate": "52", "url": "https://www.algomooc.com/problems/K0032", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%A0%A1%E9%AA%8C%E5%92%8C%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0033", "title": "设备编号的魔咒", "diff": "简单", "tags": "可信 / 模拟", "rate": "65", "url": "https://www.algomooc.com/problems/K0033", "search_url": "https://www.bing.com/search?q=%E8%AE%BE%E5%A4%87%E7%BC%96%E5%8F%B7%E7%9A%84%E9%AD%94%E5%92%92%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0034", "title": "法术对决", "diff": "简单", "tags": "排序 / 可信", "rate": "48", "url": "https://www.algomooc.com/problems/K0034", "search_url": "https://www.bing.com/search?q=%E6%B3%95%E6%9C%AF%E5%AF%B9%E5%86%B3%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0035", "title": "遥远的魔法大陆", "diff": "简单", "tags": "可信 / 模拟", "rate": "59", "url": "https://www.algomooc.com/problems/K0035", "search_url": "https://www.bing.com/search?q=%E9%81%A5%E8%BF%9C%E7%9A%84%E9%AD%94%E6%B3%95%E5%A4%A7%E9%99%86%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0036", "title": "魔法学徒编号", "diff": "中等", "tags": "可信 / 字符串", "rate": "39", "url": "https://www.algomooc.com/problems/K0036", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%AD%A6%E5%BE%92%E7%BC%96%E5%8F%B7%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0037", "title": "魔法通信技术", "diff": "中等", "tags": "可信 / 字符串", "rate": "45", "url": "https://www.algomooc.com/problems/K0037", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%80%9A%E4%BF%A1%E6%8A%80%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0038", "title": "魔法书灵搜索仪", "diff": "中等", "tags": "可信 / 系统设计", "rate": "69", "url": "https://www.algomooc.com/problems/K0038", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%B9%A6%E7%81%B5%E6%90%9C%E7%B4%A2%E4%BB%AA%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0039", "title": "魔法栈指令解析与操作执行", "diff": "中等", "tags": "可信 / 系统设计", "rate": "52", "url": "https://www.algomooc.com/problems/K0039", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%A0%88%E6%8C%87%E4%BB%A4%E8%A7%A3%E6%9E%90%E4%B8%8E%E6%93%8D%E4%BD%9C%E6%89%A7%E8%A1%8C%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0040", "title": "魔法阵的预言时刻", "diff": "简单", "tags": "数学 / 可信", "rate": "38", "url": "https://www.algomooc.com/problems/K0040", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%98%B5%E7%9A%84%E9%A2%84%E8%A8%80%E6%97%B6%E5%88%BB%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0041", "title": "占星秘术", "diff": "中等", "tags": "可信 / 优先队列", "rate": "72", "url": "https://www.algomooc.com/problems/K0041", "search_url": "https://www.bing.com/search?q=%E5%8D%A0%E6%98%9F%E7%A7%98%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0042", "title": "魔法水晶的预警之声", "diff": "中等", "tags": "可信 / 哈希表", "rate": "34", "url": "https://www.algomooc.com/problems/K0042", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%B0%B4%E6%99%B6%E7%9A%84%E9%A2%84%E8%AD%A6%E4%B9%8B%E5%A3%B0%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0043", "title": "魔法微灵的协作法则", "diff": "困难", "tags": "可信 / BFS", "rate": "67", "url": "https://www.algomooc.com/problems/K0043", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%BE%AE%E7%81%B5%E7%9A%84%E5%8D%8F%E4%BD%9C%E6%B3%95%E5%88%99%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0044", "title": "字母转换与排序魔法", "diff": "简单", "tags": "可信 / 字符串", "rate": "74", "url": "https://www.algomooc.com/problems/K0044", "search_url": "https://www.bing.com/search?q=%E5%AD%97%E6%AF%8D%E8%BD%AC%E6%8D%A2%E4%B8%8E%E6%8E%92%E5%BA%8F%E9%AD%94%E6%B3%95%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0045", "title": "魔法骑士停留试炼", "diff": "中等", "tags": "排序 / 可信", "rate": "35", "url": "https://www.algomooc.com/problems/K0045", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%AA%91%E5%A3%AB%E5%81%9C%E7%95%99%E8%AF%95%E7%82%BC%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0046", "title": "浮空城的魔法浮窗控制系统", "diff": "困难", "tags": "可信 / 系统设计", "rate": "67", "url": "https://www.algomooc.com/problems/K0046", "search_url": "https://www.bing.com/search?q=%E6%B5%AE%E7%A9%BA%E5%9F%8E%E7%9A%84%E9%AD%94%E6%B3%95%E6%B5%AE%E7%AA%97%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0047", "title": "魔法卷轴编号格式化", "diff": "中等", "tags": "可信 / 模拟", "rate": "59", "url": "https://www.algomooc.com/problems/K0047", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E7%BC%96%E5%8F%B7%E6%A0%BC%E5%BC%8F%E5%8C%96%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0048", "title": "魔法世界的内存释放术", "diff": "中等", "tags": "双指针 / 可信", "rate": "57", "url": "https://www.algomooc.com/problems/K0048", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E7%9A%84%E5%86%85%E5%AD%98%E9%87%8A%E6%94%BE%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0049", "title": "元素抗性判定", "diff": "中等", "tags": "排序 / 可信", "rate": "49", "url": "https://www.algomooc.com/problems/K0049", "search_url": "https://www.bing.com/search?q=%E5%85%83%E7%B4%A0%E6%8A%97%E6%80%A7%E5%88%A4%E5%AE%9A%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0050", "title": "魔法刻印：共鸣的符文", "diff": "中等", "tags": "可信 / 哈希表", "rate": "39", "url": "https://www.algomooc.com/problems/K0050", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%88%BB%E5%8D%B0%EF%BC%9A%E5%85%B1%E9%B8%A3%E7%9A%84%E7%AC%A6%E6%96%87%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0051", "title": "魔法交错之力", "diff": "简单", "tags": "可信 / 模拟", "rate": "75", "url": "https://www.algomooc.com/problems/K0051", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%BA%A4%E9%94%99%E4%B9%8B%E5%8A%9B%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0052", "title": "统计平衡三元组", "diff": "困难", "tags": "双指针 / 可信", "rate": "56", "url": "https://www.algomooc.com/problems/K0052", "search_url": "https://www.bing.com/search?q=%E7%BB%9F%E8%AE%A1%E5%B9%B3%E8%A1%A1%E4%B8%89%E5%85%83%E7%BB%84%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0053", "title": "魔法卷轴的退格术", "diff": "简单", "tags": "可信 / 栈", "rate": "52", "url": "https://www.algomooc.com/problems/K0053", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E7%9A%84%E9%80%80%E6%A0%BC%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0054", "title": "魔法卷轴的净化术", "diff": "中等", "tags": "可信 / 栈", "rate": "62", "url": "https://www.algomooc.com/problems/K0054", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E7%9A%84%E5%87%80%E5%8C%96%E6%9C%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0055", "title": "魔法数据的中位秘钥", "diff": "简单", "tags": "排序 / 可信", "rate": "47", "url": "https://www.algomooc.com/problems/K0055", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%95%B0%E6%8D%AE%E7%9A%84%E4%B8%AD%E4%BD%8D%E7%A7%98%E9%92%A5%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0056", "title": "魔法森林中的符号路径", "diff": "困难", "tags": "可信 / 栈", "rate": "39", "url": "https://www.algomooc.com/problems/K0056", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%A3%AE%E6%9E%97%E4%B8%AD%E7%9A%84%E7%AC%A6%E5%8F%B7%E8%B7%AF%E5%BE%84%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0057", "title": "弹珠魔法对决", "diff": "中等", "tags": "可信 / 栈", "rate": "38", "url": "https://www.algomooc.com/problems/K0057", "search_url": "https://www.bing.com/search?q=%E5%BC%B9%E7%8F%A0%E9%AD%94%E6%B3%95%E5%AF%B9%E5%86%B3%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0058", "title": "魔法网络之IP地址转换", "diff": "中等", "tags": "可信 / 回溯", "rate": "37", "url": "https://www.algomooc.com/problems/K0058", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%BD%91%E7%BB%9C%E4%B9%8BIP%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0059", "title": "魔法信号解码", "diff": "中等", "tags": "可信 / 栈", "rate": "70", "url": "https://www.algomooc.com/problems/K0059", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E4%BF%A1%E5%8F%B7%E8%A7%A3%E7%A0%81%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0060", "title": "魔法容器管理系统", "diff": "困难", "tags": "可信 / 系统设计", "rate": "70", "url": "https://www.algomooc.com/problems/K0060", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%AE%B9%E5%99%A8%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0061", "title": "魔法租房系统", "diff": "中等", "tags": "排序 / 可信", "rate": "51", "url": "https://www.algomooc.com/problems/K0061", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%A7%9F%E6%88%BF%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0062", "title": "魔法闹钟系统", "diff": "中等", "tags": "可信 / 系统设计", "rate": "71", "url": "https://www.algomooc.com/problems/K0062", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%97%B9%E9%92%9F%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0063", "title": "无重复字符连续子串", "diff": "中等", "tags": "双指针 / 可信", "rate": "46", "url": "https://www.algomooc.com/problems/K0063", "search_url": "https://www.bing.com/search?q=%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E8%BF%9E%E7%BB%AD%E5%AD%90%E4%B8%B2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0064", "title": "神秘宝藏洞穴中的宝箱", "diff": "困难", "tags": "可信 / DP", "rate": "45", "url": "https://www.algomooc.com/problems/K0064", "search_url": "https://www.bing.com/search?q=%E7%A5%9E%E7%A7%98%E5%AE%9D%E8%97%8F%E6%B4%9E%E7%A9%B4%E4%B8%AD%E7%9A%84%E5%AE%9D%E7%AE%B1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0065", "title": "魔法服务器集群任务分配", "diff": "中等", "tags": "可信 / 二分查找", "rate": "54", "url": "https://www.algomooc.com/problems/K0065", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%9B%86%E7%BE%A4%E4%BB%BB%E5%8A%A1%E5%88%86%E9%85%8D%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0066", "title": "魔法寻宝任务", "diff": "中等", "tags": "DFS / 可信", "rate": "81", "url": "https://www.algomooc.com/problems/K0066", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%AF%BB%E5%AE%9D%E4%BB%BB%E5%8A%A1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0067", "title": "魔法出租车方案", "diff": "中等", "tags": "排序 / 双指针", "rate": "45", "url": "https://www.algomooc.com/problems/K0067", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%87%BA%E7%A7%9F%E8%BD%A6%E6%96%B9%E6%A1%88%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0068", "title": "魔法森林的古老石碑", "diff": "简单", "tags": "可信 / 贪心", "rate": "43", "url": "https://www.algomooc.com/problems/K0068", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%A3%AE%E6%9E%97%E7%9A%84%E5%8F%A4%E8%80%81%E7%9F%B3%E7%A2%91%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0069", "title": "魔法城市的部门排序", "diff": "中等", "tags": "排序 / 可信", "rate": "47", "url": "https://www.algomooc.com/problems/K0069", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%9F%8E%E5%B8%82%E7%9A%84%E9%83%A8%E9%97%A8%E6%8E%92%E5%BA%8F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0070", "title": "神秘的数据库", "diff": "中等", "tags": "排序 / 可信", "rate": "49", "url": "https://www.algomooc.com/problems/K0070", "search_url": "https://www.bing.com/search?q=%E7%A5%9E%E7%A7%98%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0071", "title": "魔法王国的滑雪比赛", "diff": "中等", "tags": "可信 / 系统设计", "rate": "48", "url": "https://www.algomooc.com/problems/K0071", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%8E%8B%E5%9B%BD%E7%9A%84%E6%BB%91%E9%9B%AA%E6%AF%94%E8%B5%9B%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0072", "title": "魔法金币收银台设计", "diff": "中等", "tags": "数组 / 可信", "rate": "64", "url": "https://www.algomooc.com/problems/K0072", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%87%91%E5%B8%81%E6%94%B6%E9%93%B6%E5%8F%B0%E8%AE%BE%E8%AE%A1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0073", "title": "魔法结界距离统计", "diff": "中等", "tags": "可信 / 哈希表", "rate": "53", "url": "https://www.algomooc.com/problems/K0073", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E7%BB%93%E7%95%8C%E8%B7%9D%E7%A6%BB%E7%BB%9F%E8%AE%A1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0074", "title": "魔法容器契约系统", "diff": "中等", "tags": "系统设计 / 哈希表", "rate": "72", "url": "https://www.algomooc.com/problems/K0074", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%AE%B9%E5%99%A8%E5%A5%91%E7%BA%A6%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0075", "title": "魔法水晶的匹配仪式", "diff": "中等", "tags": "可信 / 二分查找", "rate": "49", "url": "https://www.algomooc.com/problems/K0075", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%B0%B4%E6%99%B6%E7%9A%84%E5%8C%B9%E9%85%8D%E4%BB%AA%E5%BC%8F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0076", "title": "魔法卷轴排列", "diff": "中等", "tags": "可信 / 贪心", "rate": "31", "url": "https://www.algomooc.com/problems/K0076", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E6%8E%92%E5%88%97%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0077", "title": "节点关闭就近分配", "diff": "困难", "tags": "可信 / DP", "rate": "91", "url": "https://www.algomooc.com/problems/K0077", "search_url": "https://www.bing.com/search?q=%E8%8A%82%E7%82%B9%E5%85%B3%E9%97%AD%E5%B0%B1%E8%BF%91%E5%88%86%E9%85%8D%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0078", "title": "魔法存储水晶的管理", "diff": "简单", "tags": "可信 / 系统设计", "rate": "59", "url": "https://www.algomooc.com/problems/K0078", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%AD%98%E5%82%A8%E6%B0%B4%E6%99%B6%E7%9A%84%E7%AE%A1%E7%90%86%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0079", "title": "成员多级排序", "diff": "简单", "tags": "排序 / 可信", "rate": "84", "url": "https://www.algomooc.com/problems/K0079", "search_url": "https://www.bing.com/search?q=%E6%88%90%E5%91%98%E5%A4%9A%E7%BA%A7%E6%8E%92%E5%BA%8F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0080", "title": "魔法数据分配", "diff": "中等", "tags": "可信 / 回溯", "rate": "50", "url": "https://www.algomooc.com/problems/K0080", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E6%95%B0%E6%8D%AE%E5%88%86%E9%85%8D%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0081", "title": "远古卷轴采购统计系统", "diff": "简单", "tags": "可信 / 系统设计", "rate": "70", "url": "https://www.algomooc.com/problems/K0081", "search_url": "https://www.bing.com/search?q=%E8%BF%9C%E5%8F%A4%E5%8D%B7%E8%BD%B4%E9%87%87%E8%B4%AD%E7%BB%9F%E8%AE%A1%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0082", "title": "魔法议会的合作试炼", "diff": "中等", "tags": "排序 / 可信", "rate": "74", "url": "https://www.algomooc.com/problems/K0082", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E8%AE%AE%E4%BC%9A%E7%9A%84%E5%90%88%E4%BD%9C%E8%AF%95%E7%82%BC%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0083", "title": "魔法大陆的水晶传送塔", "diff": "困难", "tags": "可信 / 回溯", "rate": "79", "url": "https://www.algomooc.com/problems/K0083", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%A4%A7%E9%99%86%E7%9A%84%E6%B0%B4%E6%99%B6%E4%BC%A0%E9%80%81%E5%A1%94%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0084", "title": "魔法卷轴的咒文转换", "diff": "简单", "tags": "可信 / 模拟", "rate": "52", "url": "https://www.algomooc.com/problems/K0084", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E7%9A%84%E5%92%92%E6%96%87%E8%BD%AC%E6%8D%A2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0085", "title": "元素能量同步系统", "diff": "简单", "tags": "可信 / 哈希表", "rate": "7", "url": "https://www.algomooc.com/problems/K0085", "search_url": "https://www.bing.com/search?q=%E5%85%83%E7%B4%A0%E8%83%BD%E9%87%8F%E5%90%8C%E6%AD%A5%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0086", "title": "魔力水晶核心", "diff": "困难", "tags": "可信 / 二分查找", "rate": "73", "url": "https://www.algomooc.com/problems/K0086", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%8A%9B%E6%B0%B4%E6%99%B6%E6%A0%B8%E5%BF%83%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0087", "title": "星辉帝国组织魔力权限系统", "diff": "中等", "tags": "可信 / 系统设计", "rate": "76", "url": "https://www.algomooc.com/problems/K0087", "search_url": "https://www.bing.com/search?q=%E6%98%9F%E8%BE%89%E5%B8%9D%E5%9B%BD%E7%BB%84%E7%BB%87%E9%AD%94%E5%8A%9B%E6%9D%83%E9%99%90%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0088", "title": "魔力卷轴库存管理器", "diff": "中等", "tags": "可信 / 系统设计", "rate": "90", "url": "https://www.algomooc.com/problems/K0088", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%8A%9B%E5%8D%B7%E8%BD%B4%E5%BA%93%E5%AD%98%E7%AE%A1%E7%90%86%E5%99%A8%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0089", "title": "晶格管理系统", "diff": "中等", "tags": "可信 / 系统设计", "rate": "73", "url": "https://www.algomooc.com/problems/K0089", "search_url": "https://www.bing.com/search?q=%E6%99%B6%E6%A0%BC%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0090", "title": "魔法卷轴的行数计算", "diff": "困难", "tags": "可信 / 哈希表", "rate": "33", "url": "https://www.algomooc.com/problems/K0090", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E5%8D%B7%E8%BD%B4%E7%9A%84%E8%A1%8C%E6%95%B0%E8%AE%A1%E7%AE%97%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0091", "title": "魔法集市的能量潮汐", "diff": "中等", "tags": "可信 / 模拟", "rate": "64", "url": "https://www.algomooc.com/problems/K0091", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%B3%95%E9%9B%86%E5%B8%82%E7%9A%84%E8%83%BD%E9%87%8F%E6%BD%AE%E6%B1%90%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0092", "title": "魔晶高塔阵列的暴露表面积", "diff": "中等", "tags": "可信 / 模拟", "rate": "48", "url": "https://www.algomooc.com/problems/K0092", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E6%99%B6%E9%AB%98%E5%A1%94%E9%98%B5%E5%88%97%E7%9A%84%E6%9A%B4%E9%9C%B2%E8%A1%A8%E9%9D%A2%E7%A7%AF%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0093", "title": "秘环符文的最短行走", "diff": "简单", "tags": "可信 / 模拟", "rate": "75", "url": "https://www.algomooc.com/problems/K0093", "search_url": "https://www.bing.com/search?q=%E7%A7%98%E7%8E%AF%E7%AC%A6%E6%96%87%E7%9A%84%E6%9C%80%E7%9F%AD%E8%A1%8C%E8%B5%B0%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0094", "title": "魔典卷轴的章节献祭统计", "diff": "简单", "tags": "可信 / 哈希表", "rate": "78", "url": "https://www.algomooc.com/problems/K0094", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%85%B8%E5%8D%B7%E8%BD%B4%E7%9A%84%E7%AB%A0%E8%8A%82%E7%8C%AE%E7%A5%AD%E7%BB%9F%E8%AE%A1%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0095", "title": "幻境相邻符文的最远距离", "diff": "简单", "tags": "可信 / 模拟", "rate": "72", "url": "https://www.algomooc.com/problems/K0095", "search_url": "https://www.bing.com/search?q=%E5%B9%BB%E5%A2%83%E7%9B%B8%E9%82%BB%E7%AC%A6%E6%96%87%E7%9A%84%E6%9C%80%E8%BF%9C%E8%B7%9D%E7%A6%BB%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0096", "title": "魔纹石阵的双序重排", "diff": "简单", "tags": "排序 / 可信", "rate": "61", "url": "https://www.algomooc.com/problems/K0096", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E7%BA%B9%E7%9F%B3%E9%98%B5%E7%9A%84%E5%8F%8C%E5%BA%8F%E9%87%8D%E6%8E%92%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0097", "title": "秘银符文解码", "diff": "简单", "tags": "可信 / 模拟", "rate": "73", "url": "https://www.algomooc.com/problems/K0097", "search_url": "https://www.bing.com/search?q=%E7%A7%98%E9%93%B6%E7%AC%A6%E6%96%87%E8%A7%A3%E7%A0%81%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0098", "title": "最小k对元素和", "diff": "简单", "tags": "排序 / 可信", "rate": "74", "url": "https://www.algomooc.com/problems/K0098", "search_url": "https://www.bing.com/search?q=%E6%9C%80%E5%B0%8Fk%E5%AF%B9%E5%85%83%E7%B4%A0%E5%92%8C%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0099", "title": "秘法历换算", "diff": "简单", "tags": "可信 / 模拟", "rate": "79", "url": "https://www.algomooc.com/problems/K0099", "search_url": "https://www.bing.com/search?q=%E7%A7%98%E6%B3%95%E5%8E%86%E6%8D%A2%E7%AE%97%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0100", "title": "最多两种字符最长子串", "diff": "中等", "tags": "可信 / 滑动窗口", "rate": "73", "url": "https://www.algomooc.com/problems/K0100", "search_url": "https://www.bing.com/search?q=%E6%9C%80%E5%A4%9A%E4%B8%A4%E7%A7%8D%E5%AD%97%E7%AC%A6%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0101", "title": "魔能异常区间", "diff": "困难", "tags": "可信 / 优先队列", "rate": "100", "url": "https://www.algomooc.com/problems/K0101", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E8%83%BD%E5%BC%82%E5%B8%B8%E5%8C%BA%E9%97%B4%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0102", "title": "有向图故障节点巡检", "diff": "中等", "tags": "可信 / BFS", "rate": "60", "url": "https://www.algomooc.com/problems/K0102", "search_url": "https://www.bing.com/search?q=%E6%9C%89%E5%90%91%E5%9B%BE%E6%95%85%E9%9A%9C%E8%8A%82%E7%82%B9%E5%B7%A1%E6%A3%80%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0103", "title": "魔导版本结界", "diff": "中等", "tags": "可信 / 模拟", "rate": "85", "url": "https://www.algomooc.com/problems/K0103", "search_url": "https://www.bing.com/search?q=%E9%AD%94%E5%AF%BC%E7%89%88%E6%9C%AC%E7%BB%93%E7%95%8C%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}, {"id": "K0105", "title": "星界符文盘", "diff": "简单", "tags": "可信/模拟/贪心", "rate": "", "url": "https://www.algomooc.com/problems/K0105", "search_url": "https://www.bing.com/search?q=%E6%98%9F%E7%95%8C%E7%AC%A6%E6%96%87%E7%9B%98%20%E5%8D%8E%E4%B8%BA%E5%8F%AF%E4%BF%A1%E8%AE%A4%E8%AF%81%20%E9%A2%98%E8%A7%A3"}];
+const TAGS = ["BFS", "DFS", "DP", "二分查找", "优先队列", "位运算", "单调队列", "双指针", "可信", "哈希表", "哈希集合", "回溯", "字符串", "排序", "数学", "数组", "栈", "模拟", "滑动窗口", "系统设计", "贪心"];
+const tbody = document.getElementById('tbody');
+const q = document.getElementById('q');
+const diffSel = document.getElementById('diffSel');
+const tagSel = document.getElementById('tagSel');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+
+TAGS.forEach(t => {
+  const o = document.createElement('option');
+  o.value = t; o.textContent = t; tagSel.appendChild(o);
+});
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function diffClass(d) { return d === '简单' ? 'easy' : d === '中等' ? 'medium' : 'hard'; }
+
+function render() {
+  const kw = q.value.trim().toLowerCase();
+  const diff = diffSel.value;
+  const tag = tagSel.value;
+  const list = ITEMS.filter(r => {
+    if (diff === 'work') {
+      if (r.diff !== '简单' && r.diff !== '中等') return false;
+    } else if (diff && r.diff !== diff) {
+      return false;
+    }
+    if (tag && !r.tags.split('/').map(s => s.trim()).includes(tag)) return false;
+    if (kw) {
+      const hay = (r.id + ' ' + r.title + ' ' + r.diff + ' ' + r.tags).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  tbody.innerHTML = list.map(r => `
+    <tr>
+      <td class="id">${esc(r.id)}</td>
+      <td class="title">${esc(r.title)}</td>
+      <td><span class="diff ${diffClass(r.diff)}">${esc(r.diff)}</span></td>
+      <td>${r.tags.split('/').map(t => `<span class="tag">${esc(t.trim())}</span>`).join('')}</td>
+      <td class="muted">${r.rate ? esc(r.rate) + '%' : '-'}</td>
+      <td>
+        <a class="free" href="${esc(r.url)}" target="_blank" rel="noopener">题面</a>
+        <span class="muted">·</span>
+        <a class="free" href="${esc(r.url)}?tab=solution" target="_blank" rel="noopener">题解</a>
+      </td>
+      <td><a class="lnk" href="${esc(r.search_url)}" target="_blank" rel="noopener">搜索题解</a></td>
+    </tr>
+  `).join('');
+  countEl.textContent = `显示 ${list.length} / ${ITEMS.length} 条`;
+  emptyEl.style.display = list.length ? 'none' : 'block';
+}
+
+q.addEventListener('input', render);
+diffSel.addEventListener('change', render);
+tagSel.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
