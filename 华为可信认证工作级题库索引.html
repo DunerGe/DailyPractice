@@ -63,6 +63,13 @@
   .empty { text-align: center; color: var(--muted); padding: 30px; }
   @media (max-width: 720px) { table { display: block; overflow-x: auto; white-space: nowrap; } }
   td.recall-desc { white-space: normal; min-width: 280px; }
+  details.solution { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: #fafafa; }
+  details.solution summary { cursor: pointer; font-weight: 600; color: #0f766e; }
+  details.solution h4 { margin: 14px 0 6px; font-size: 14px; color: #0f766e; }
+  details.solution p, details.solution li { font-size: 13.5px; }
+  details.solution pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+  details.solution code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  details.solution pre code { background: transparent; padding: 0; }
 </style>
 </head>
 <body>
@@ -110,10 +117,73 @@
           <td class="id">回忆-03</td>
           <td class="title">9 位字符串前后零翻转</td>
           <td class="recall-desc">输入一个 9 位字符串，格式为：1 位字母 + 若干 0 + 若干数字 + 若干 0。要求数字前方和后方都至少有一个 0，否则直接返回 <code>ERROR</code>；否则去掉第 1 位字母，翻转前后零之间那段数字的顺序，输出结果字符串。</td>
-          <td class="recall-desc"><b>示例</b>（2026-12-24 补充）：<br>· <code>R00521010</code> → 去掉 R 得 <code>00521010</code>，前导 <code>00</code>、中间 <code>52101</code>、末尾 <code>0</code>，翻转中间得 <code>10125</code> → <code>00101250</code>（记录中写的期望值 <code>001011250</code> 有 9 位，比去掉字母后的 8 位多一位，疑似多打了一个 1）<br>· <code>R0012303</code> → 末尾不是 0，无后方零 → <code>ERROR</code><br>· <code>R123300</code> → 开头没有 0，无前方零 → <code>ERROR</code><br><b>未搜到同款题</b>；最接近的 <a class="free" href="https://www.algomooc.com/problems/K0036" target="_blank" rel="noopener">K0036《魔法学徒编号》</a> 只匹配「9 位、首字符为字母、其余为数字、补零」的格式。</td>
+          <td class="recall-desc"><b>示例</b>（2026-12-24 补充，已更正期望值）：<br>· <code>R00521010</code> → 去掉 R 得 <code>00521010</code>，前导 <code>00</code>、中间 <code>52101</code>、末尾 <code>0</code>，翻转中间得 <code>10125</code> → <code>00101250</code>（原记录 <code>001011250</code> 为 9 位，比去掉字母后的 8 位多一位，系笔误）<br>· <code>R0012303</code> → 末尾不是 0，无后方零 → <code>ERROR</code><br>· <code>R123300</code> → 开头没有 0，无前方零 → <code>ERROR</code><br><b>未搜到同款题</b>；最接近的 <a class="free" href="https://www.algomooc.com/problems/K0036" target="_blank" rel="noopener">K0036《魔法学徒编号》</a> 只匹配「9 位、首字符为字母、其余为数字、补零」的格式。</td>
         </tr>
       </tbody>
     </table>
+
+    <details class="solution">
+      <summary>回忆-03 完整题解（思路 + Java 代码 + 复杂度）</summary>
+
+      <h4>题意整理</h4>
+      <p>给定一个长度固定为 9 的字符串：第 1 位是字母，后 8 位是数字。数字的形态要求为「若干 0 + 一段数字 + 若干 0」，即数字部分的开头和结尾都至少有一个 0。不满足则返回 <code>ERROR</code>；满足则去掉第 1 位字母，只把前后零之间那段数字的顺序翻转，前后的零原样保留，输出结果（8 位）。</p>
+
+      <h4>解题思路</h4>
+      <ol>
+        <li>校验长度是否为 9、第 1 位是否为字母，不满足返回 <code>ERROR</code>。</li>
+        <li>取后 8 位数字串 <code>digits</code>，用指针 <code>i</code> 从左跳过前导零，用指针 <code>j</code> 从右跳过末尾零。</li>
+        <li>合法性判断：<code>i == 0</code> 说明开头没有 0（无前方零）；<code>j == n - 1</code> 说明结尾没有 0（无后方零）；<code>i &gt; j</code> 说明全是 0、中间没有数字。三种情况都返回 <code>ERROR</code>。</li>
+        <li>否则 <code>digits[0..i-1]</code> 是前方零，<code>digits[i..j]</code> 是中间数字（其中可以夹 0，如 <code>52101</code>），<code>digits[j+1..n-1]</code> 是后方零；翻转中间段后三段拼接输出。</li>
+      </ol>
+
+      <h4>Java 解法（核心代码模式）</h4>
+<pre><code>class Solution {
+    public String solve(String s) {
+        // 必须是 9 位：1 位字母 + 8 位数字
+        if (s == null || s.length() != 9 || !Character.isLetter(s.charAt(0))) {
+            return "ERROR";
+        }
+        String digits = s.substring(1);
+        int n = digits.length();
+
+        // i：前导零之后第一个非零位置；j：末尾零之前最后一个非零位置
+        int i = 0;
+        while (i &lt; n &amp;&amp; digits.charAt(i) == '0') i++;
+        int j = n - 1;
+        while (j &gt;= 0 &amp;&amp; digits.charAt(j) == '0') j--;
+
+        // 数字前方、后方都必须有 0，且中间必须有数字
+        if (i == 0 || j == n - 1 || i &gt; j) {
+            return "ERROR";
+        }
+
+        String front = digits.substring(0, i);          // 前方零
+        String mid = digits.substring(i, j + 1);        // 中间数字（可含 0）
+        String back = digits.substring(j + 1);          // 后方零
+
+        return front + new StringBuilder(mid).reverse() + back;
+    }
+}</code></pre>
+
+      <h4>示例验证</h4>
+      <ul>
+        <li><code>R00521010</code>：<code>digits = "00521010"</code>，<code>i = 2</code>、<code>j = 6</code>，前 <code>00</code>、中 <code>52101</code>、后 <code>0</code>，中间翻转 <code>10125</code> → 输出 <code>00101250</code>。</li>
+        <li><code>R0012303</code>：<code>digits = "0012303"</code>，末尾为 3，<code>j = 7 = n - 1</code> → 无后方零 → <code>ERROR</code>。</li>
+        <li><code>R123300</code>：<code>digits = "123300"</code>，首位为 1，<code>i = 0</code> → 无前方零 → <code>ERROR</code>。</li>
+        <li><code>R00000000</code>：<code>i = 8</code>、<code>j = -1</code>，<code>i &gt; j</code> → 中间没有数字 → <code>ERROR</code>。</li>
+      </ul>
+
+      <h4>易错点</h4>
+      <ul>
+        <li>中间数字里允许出现 0（如 <code>52101</code>），只有<b>紧贴两端</b>的连续 0 才算前后零。</li>
+        <li>判断的是「字母之后、数字之前」与「数字之后、末尾」的 0，不是整个字符串的开头结尾。</li>
+        <li>输出长度是 8 位（去掉了字母），不要保留首字母。</li>
+        <li>返回的 <code>ERROR</code> 按题面全大写。</li>
+      </ul>
+
+      <h4>复杂度</h4>
+      <p>字符串长度固定为 9，时间与空间均为 O(1)（按一般长度 n 计为 O(n) 时间、O(n) 空间）。</p>
+    </details>
   </section>
 
   <section class="panel">
