@@ -108,9 +108,9 @@
         </tr>
         <tr>
           <td class="id">回忆-03</td>
-          <td class="title">9 位字符串处理</td>
-          <td class="recall-desc">输入一个 9 位的字符串：第 1 位为字母，后续为数字，数字的前方和后方有 N 个零。去除第 1 位的字母，将其颠倒，对中间的数字排序，最后输出去除第 1 位字母后的换算字符串。</td>
-          <td class="recall-desc"><b>未搜到同款题</b>（2026-12-24 检索）。最接近的是 <a class="free" href="https://www.algomooc.com/problems/K0036" target="_blank" rel="noopener">K0036《魔法学徒编号》</a>（中等，字符串/哈希集合）：只匹配「9 位、首字符为字母、其余为数字、数字前补零」这一格式，没有颠倒与数字排序的变换。<br><span class="muted">待确认：“颠倒”和“排序”的先后与含义；中间数字按升序还是降序排；前后的零是否保留、放在哪里；第 1 位的字母是否参与规则（如决定排序方向）。</span></td>
+          <td class="title">9 位字符串前后零翻转</td>
+          <td class="recall-desc">输入一个 9 位字符串，格式为：1 位字母 + 若干 0 + 若干数字 + 若干 0。要求数字前方和后方都至少有一个 0，否则直接返回 <code>ERROR</code>；否则去掉第 1 位字母，翻转前后零之间那段数字的顺序，输出结果字符串。</td>
+          <td class="recall-desc"><b>示例</b>（2026-12-24 补充）：<br>· <code>R00521010</code> → 去掉 R 得 <code>00521010</code>，前导 <code>00</code>、中间 <code>52101</code>、末尾 <code>0</code>，翻转中间得 <code>10125</code> → <code>00101250</code>（记录中写的期望值 <code>001011250</code> 有 9 位，比去掉字母后的 8 位多一位，疑似多打了一个 1）<br>· <code>R0012303</code> → 末尾不是 0，无后方零 → <code>ERROR</code><br>· <code>R123300</code> → 开头没有 0，无前方零 → <code>ERROR</code><br><b>未搜到同款题</b>；最接近的 <a class="free" href="https://www.algomooc.com/problems/K0036" target="_blank" rel="noopener">K0036《魔法学徒编号》</a> 只匹配「9 位、首字符为字母、其余为数字、补零」的格式。</td>
         </tr>
       </tbody>
     </table>
