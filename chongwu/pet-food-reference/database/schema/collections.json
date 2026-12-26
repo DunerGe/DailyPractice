@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "description": "宠粮参考云数据库集合与索引定义。init-db.js 会读取本文件创建集合与索引。",
+  "collections": [
+    {
+      "name": "config",
+      "purpose": "全局配置、类目、免责声明、dataVersion",
+      "indexes": []
+    },
+    {
+      "name": "brands",
+      "purpose": "品牌字典",
+      "indexes": [
+        {
+          "name": "idx_brands_name",
+          "unique": false,
+          "keys": [{ "field": "name", "direction": 1 }]
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "purpose": "产品主表（公开字段与摘要）",
+      "indexes": [
+        {
+          "name": "idx_products_category_status_updated",
+          "unique": false,
+          "keys": [
+            { "field": "category", "direction": 1 },
+            { "field": "status", "direction": 1 },
+            { "field": "updatedAt", "direction": -1 }
+          ]
+        },
+        {
+          "name": "idx_products_brandName",
+          "unique": false,
+          "keys": [{ "field": "brandName", "direction": 1 }]
+        },
+        {
+          "name": "idx_products_standardCodes",
+          "unique": false,
+          "keys": [{ "field": "standardCodes", "direction": 1 }]
+        }
+      ]
+    },
+    {
+      "name": "price_stats",
+      "purpose": "价格统计快照",
+      "indexes": [
+        {
+          "name": "idx_price_stats_product_period",
+          "unique": false,
+          "keys": [
+            { "field": "productId", "direction": 1 },
+            { "field": "period", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recall_records",
+      "purpose": "召回、抽检不合格、行政处罚、进口不合格公告",
+      "indexes": [
+        {
+          "name": "idx_recall_publishDate",
+          "unique": false,
+          "keys": [{ "field": "publishDate", "direction": -1 }]
+        },
+        {
+          "name": "idx_recall_type_publishDate",
+          "unique": false,
+          "keys": [
+            { "field": "type", "direction": 1 },
+            { "field": "publishDate", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "product_recalls",
+      "purpose": "产品与公告的关联",
+      "indexes": [
+        {
+          "name": "idx_product_recalls_productId",
+          "unique": false,
+          "keys": [{ "field": "productId", "direction": 1 }]
+        },
+        {
+          "name": "idx_product_recalls_recallId",
+          "unique": false,
+          "keys": [{ "field": "recallId", "direction": 1 }]
+        }
+      ]
+    },
+    {
+      "name": "price_samples",
+      "purpose": "价格原始样本（仅管理端）",
+      "indexes": [
+        {
+          "name": "idx_price_samples_product_period",
+          "unique": false,
+          "keys": [
+            { "field": "productId", "direction": 1 },
+            { "field": "period", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "purpose": "纠错与价格投稿（仅云函数写入）",
+      "indexes": [
+        {
+          "name": "idx_feedback_status_createdAt",
+          "unique": false,
+          "keys": [
+            { "field": "status", "direction": 1 },
+            { "field": "createdAt", "direction": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "change_logs",
+      "purpose": "数据变更日志（仅管理端）",
+      "indexes": [
+        {
+          "name": "idx_change_logs_object_createdAt",
+          "unique": false,
+          "keys": [
+            { "field": "objectId", "direction": 1 },
+            { "field": "createdAt", "direction": -1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

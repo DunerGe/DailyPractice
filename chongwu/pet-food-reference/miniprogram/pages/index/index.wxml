@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="hero card">
+    <view class="hero-tag">微信云开发 · 环境自检</view>
+    <view class="hero-title">宠粮参考</view>
+    <view class="hero-desc">猫粮、狗粮、猫营养品、狗营养品公开信息查询与同口径对比工具。</view>
+    <view class="env-line {{envConfigured ? 'env-ok' : 'env-warn'}}">
+      {{envConfigured ? '已在 env.js 中配置云环境 ID' : '未配置 env.js，将使用开发者工具默认云环境'}}
+    </view>
+  </view>
+
+  <view class="card">
+    <button class="check-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="checkCloud">
+      {{loading ? '正在连接云环境…' : '检查云环境与数据库'}}
+    </button>
+
+    <view wx:if="{{error}}" class="error-box">
+      <view class="error-title">连接失败</view>
+      <view class="error-text">{{error}}</view>
+      <view class="error-hint">请确认已开通云开发、部署 getMeta 云函数，并完成数据库初始化。</view>
+    </view>
+
+    <view wx:if="{{dataVersion}}" class="success-box">
+      <view class="success-title">云环境已连通</view>
+      <view class="success-line">dataVersion：{{dataVersion}}</view>
+      <view class="success-line">已配置 {{categories.length}} 个类目</view>
+    </view>
+  </view>
+
+  <view wx:if="{{categories.length}}" class="card">
+    <view class="section-title">内容类目</view>
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="key" class="category-item">
+        <view class="category-name">{{item.label}}</view>
+        <view class="category-meta">{{item.contentType === 'food' ? '主粮' : '营养品'}} · {{item.priceBasis === 'per_kg' ? '元/kg' : '元/100g'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{disclaimers}}" class="card disclaimer-card">
+    <view class="section-title">数据说明</view>
+    <view class="disclaimer-text">{{disclaimers.general}}</view>
+    <view class="disclaimer-text">{{disclaimers.price}}</view>
+    <view class="disclaimer-text">{{disclaimers.supplement}}</view>
+    <view class="disclaimer-text">{{disclaimers.compare}}</view>
+  </view>
+</view>

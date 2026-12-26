@@ -1,0 +1,4 @@
+{"_id":"stat_demo_cat_food_001_2026-12","productId":"demo_cat_food_001","basis":"per_kg","period":"2026-12","avg":40,"min":38,"max":42,"n":3,"method":"arithmetic_mean","updatedAt":"2026-12-23T00:00:00.000Z"}
+{"_id":"stat_demo_dog_food_001_2026-12","productId":"demo_dog_food_001","basis":"per_kg","period":"2026-12","avg":38,"min":36,"max":40,"n":3,"method":"arithmetic_mean","updatedAt":"2026-12-23T00:00:00.000Z"}
+{"_id":"stat_demo_cat_supplement_001_2026-12","productId":"demo_cat_supplement_001","basis":"per_100g","period":"2026-12","avg":175,"min":165,"max":185,"n":3,"method":"arithmetic_mean","updatedAt":"2026-12-23T00:00:00.000Z"}
+{"_id":"stat_demo_dog_supplement_001_2026-12","productId":"demo_dog_supplement_001","basis":"per_100g","period":"2026-12","avg":130,"min":120,"max":140,"n":3,"method":"arithmetic_mean","updatedAt":"2026-12-23T00:00:00.000Z"}
